@@ -1,0 +1,86 @@
+capture:
+  active_timeout: 1800
+  idle_timeout: 300
+  max_alerts_history: 10000
+  max_flows_history: 50000
+  # OPTIMIZED: Performance optimizations for immediate processing
+  buffer_size_mb: 256
+  max_packets_per_flow: 10000
+  queue_size: 5000
+  processing_threads: 8
+  batch_size: 50
+  # NEW: Fast processing settings
+  fast_export_enabled: true
+  fast_export_min_packets: 10      # Export flows with 10+ packets
+  fast_export_idle_timeout: 3      # Export after 3s idle (was 30s)
+  fast_export_medium_threshold: 100  # Medium flow threshold
+  fast_processing_enabled: true
+  parallel_processing: true
+ddos_detection:
+  confidence: 95
+  volume_based:
+    # INCREASED THRESHOLDS TO REDUCE FALSE POSITIVES
+    burst_threshold: 500         # Increased from 100 
+    burst_time_limit: 5.0        # Increased from 2.0
+    enabled: true
+    packet_threshold: 500        # Increased from 150
+    rate_min_duration: 2.0       # Increased from 0.5  
+    rate_min_packets: 50         # Increased from 10
+    rate_threshold: 1000         # Increased from 200
+    # Additional settings to reduce false positives
+    sustained_attack_duration: 30  # Require 30s of sustained attack
+    min_flow_duration: 5.0       # Minimum flow duration before detection
+    ignore_short_bursts: true    # Ignore very short bursts
+    continuous_monitoring: true
+    adaptive_thresholds: false   # Disable adaptive (can cause false positives)
+export:
+  include_features: false
+  max_rows: 50000
+ip_management:
+  blacklist:
+    enabled: false
+    ips: []
+  whitelist:
+    enabled: false
+    ips: []
+logging:
+  backup_count: 5
+  file: ids.log
+  level: INFO
+  max_size_mb: 10
+models:
+  path: ./models
+  verify_integrity: true
+notifications:
+  email:
+    enabled: false
+    from_address: ''
+    password: ''
+    smtp_port: 587
+    smtp_server: smtp.gmail.com
+    to_addresses: []
+    use_tls: true
+    username: ''
+  enabled: false
+  notify_on:
+  - critical
+  - high
+  webhook:
+    enabled: false
+    type: generic
+    url: ''
+security:
+  csrf_enabled: true
+  lockout_duration_minutes: 15
+  max_login_attempts: 5
+  rate_limit:
+    api: 60 per minute
+    enabled: true
+    export: 10 per minute
+    login: 5 per minute
+  session_timeout_hours: 8
+server:
+  debug: true
+  host: 0.0.0.0
+  port: 5000
+  use_reloader: false
